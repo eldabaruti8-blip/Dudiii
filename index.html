@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You Dudi 💛</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #fff3e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            position: relative;
+            z-index: 2;
+            font-size: 3em;
+            color: orange;
+            text-align: center;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: orange;
+            animation: fall linear infinite;
+            user-select: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>I love you Dudi</h1>
+
+    <script>
+        const heartCount = 30;
+
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '🧡';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+            heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
